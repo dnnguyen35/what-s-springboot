@@ -1,0 +1,44 @@
+server:
+  servlet:
+    context-path: /api/v1
+
+logging:
+  file:
+    name: logs/app.log
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss}){faint} %clr(%-5level) %clr([%X{traceId}]){yellow}
+              %clr([%X{ipAddress}]){cyan} %clr([%X{userId}]){magenta} %clr(%logger{36}){blue} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%X{traceId}] [%X{ipAddress}] [%X{userId}] %logger{36} - %msg%n"
+
+spring:
+  application:
+    name: abcxyz
+
+  datasource:
+    url:
+    username:
+    password:
+    hikari:
+      maximum-pool-size: 1
+      minimum-idle: 1
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+project:
+  poster: poster/
+
+base:
+  url: "http://localhost:8080/api/test"
+
+jwt:
+  secret-key: "d6a3681105a2d1d66a84c7cd1a1cf844a53e95c6d079663d463390a9a014217e"
+  access-token-live-minutes: 5
+  refresh-token-live-days: 1
+
+
